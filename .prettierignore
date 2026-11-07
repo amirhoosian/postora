@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.next
+out
+pnpm-lock.yaml
+coverage
+
+# Preserved frontend prototype, out of scope for the backend-only Phase 0.
+apps/admin

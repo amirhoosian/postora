@@ -1,0 +1,41 @@
+{
+  "name": "@postora/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Postora Backend API & Telegram Service",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "nest start --watch",
+    "start": "node dist/src/main.js",
+    "lint": "eslint \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.8",
+    "@nestjs/core": "^11.0.8",
+    "@nestjs/platform-express": "^11.0.8",
+    "@postora/contracts": "workspace:*",
+    "@prisma/client": "^6.3.0",
+    "bullmq": "^5.40.1",
+    "grammy": "^1.35.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.5.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.2",
+    "@postora/config": "workspace:*",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.1",
+    "prisma": "^6.3.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
