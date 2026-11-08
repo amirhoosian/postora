@@ -6,6 +6,7 @@ import { TelegramBotService } from '../../infrastructure/telegram/telegram-bot.s
 import { createMainMenuKeyboard } from './menu.util';
 import { DraftStateService } from './draft-state.service';
 import { PostFormatterService } from './post-formatter.service';
+import { PostBuilderSessionService } from '../post-builder/post-builder-session.service';
 
 
 /**
@@ -16,7 +17,12 @@ import { PostFormatterService } from './post-formatter.service';
  */
 @Injectable()
 export class CallbackHandler implements TelegramUpdateHandler, OnModuleInit {
-  constructor(private readonly botService: TelegramBotService, private readonly draftState?: DraftStateService, private readonly formatter?: PostFormatterService) {}
+  constructor(
+    private readonly botService: TelegramBotService,
+    private readonly draftState?: DraftStateService,
+    private readonly formatter?: PostFormatterService,
+    private readonly builderSessions?: PostBuilderSessionService,
+  ) {}
 
   // Register with the dispatcher when the module is initialized
   onModuleInit(): void {
@@ -45,6 +51,8 @@ export class CallbackHandler implements TelegramUpdateHandler, OnModuleInit {
     const backKeyboard = new InlineKeyboard().text('🔙 برگشت به منو', 'menu');
 
     if (data === 'menu') {
+      // Leaving to the main menu ends any active Post Builder conversation.
+      this.builderSessions?.cancel(chatId);
       const welcome = `👋 خوش آمدید!\nبه پستورا خوش‌آمدید. این ربات می‌تواند پست‌های تلگرام را دریافت و تحلیل کند.`;
       const menuKeyboard = createMainMenuKeyboard();
       await this.botService.sendMessage(chatId, welcome, { reply_markup: menuKeyboard });

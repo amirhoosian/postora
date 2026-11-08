@@ -9,13 +9,24 @@ import { AnalyzeHandler } from '../../application/telegram/analyze.handler';
 import { FormatHandler } from '../../application/telegram/format.handler';
 import { UserService } from '../../application/telegram/user.service';
 import { AccountHandler } from '../../application/telegram/account.handler';
+import { PostBuilderMessageHandler } from '../../application/post-builder/post-builder-message.handler';
+import { PostBuilderCallbackHandler } from '../../application/post-builder/post-builder-callback.handler';
+import { PostBuilderSessionService } from '../../application/post-builder/post-builder-session.service';
+import { PostComposerService } from '../../application/post-builder/post-composer.service';
 
+/**
+ * Provider order matters: handlers self-register with the dispatcher on module
+ * init in declaration order. The Post Builder handlers precede the generic
+ * analyze/callback handlers so an active builder conversation wins routing.
+ */
 @Global()
 @Module({
   providers: [
     UpdateDispatcher,
     TelegramBotService,
     StartHandler,
+    PostBuilderMessageHandler,
+    PostBuilderCallbackHandler,
     AnalyzeHandler,
     AccountHandler,
     CallbackHandler,
@@ -23,9 +34,9 @@ import { AccountHandler } from '../../application/telegram/account.handler';
     DraftStateService,
     PostFormatterService,
     UserService,
+    PostBuilderSessionService,
+    PostComposerService,
   ],
   exports: [TelegramBotService],
 })
 export class TelegramModule {}
-
-

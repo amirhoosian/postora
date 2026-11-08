@@ -116,8 +116,8 @@ describe('UserService', () => {
 
     const update = makeUpdate({ username: undefined, lastName: undefined });
     // remove optional fields from from
-    delete (update.message!.from as Record<string, unknown>)['username'];
-    delete (update.message!.from as Record<string, unknown>)['lastName'];
+    delete (update.message!.from as unknown as Record<string, unknown>)['username'];
+    delete (update.message!.from as unknown as Record<string, unknown>)['lastName'];
 
     await expect(service.findOrCreateFromUpdate(update)).resolves.toBe(user);
     const call = prisma.user.upsert.mock.calls[0][0];
@@ -130,7 +130,7 @@ describe('UserService', () => {
     prisma.user.upsert.mockResolvedValue(user);
 
     const update = makeUpdate({ languageCode: undefined });
-    delete (update.message!.from as Record<string, unknown>)['languageCode'];
+    delete (update.message!.from as unknown as Record<string, unknown>)['languageCode'];
 
     await service.findOrCreateFromUpdate(update);
 
