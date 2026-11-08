@@ -8,5 +8,7 @@ export function createMainMenuKeyboard(): InlineKeyboard {
   return new InlineKeyboard()
     .text('دریافت و تحلیل پست', 'analyze')
     .text('راهنمای استفاده', 'help')
-    .text('آخرین تحلیل', 'last');
+    .row()
+    .text('آخرین تحلیل', 'last')
+    .text('👤 حساب کاربری', 'account');
 }

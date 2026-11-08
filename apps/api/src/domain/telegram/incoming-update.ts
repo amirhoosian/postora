@@ -36,6 +36,7 @@ export interface IncomingMessage {
 
 export interface IncomingCallbackQuery {
   id: string;
+  from?: IncomingUser;
   data?: string;
   message?: IncomingMessage;
 }

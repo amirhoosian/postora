@@ -26,6 +26,7 @@ interface TelegramMessageInput {
 
 interface TelegramCallbackQueryInput {
   id: string;
+  from?: TelegramUserInput;
   data?: string;
   message?: TelegramMessageInput;
 }
@@ -76,6 +77,16 @@ export class GrammyUpdateAdapter {
     if (cb) {
       const incomingCallback: IncomingCallbackQuery = {
         id: cb.id,
+        from: cb.from
+          ? {
+              id: cb.from.id,
+              isBot: cb.from.is_bot,
+              username: cb.from.username,
+              firstName: cb.from.first_name,
+              lastName: cb.from.last_name,
+              languageCode: cb.from.language_code,
+            }
+          : undefined,
         data: cb.data,
         message: cb.message
           ? {
